@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
+import CaseStudy from "@/components/work/CaseStudy";
 import { WORK_PROJECTS } from "@/lib/work";
 
 const mono = "var(--font-mono), monospace";
@@ -67,7 +68,7 @@ export default function OurWork() {
         <div style={{ display: "grid", gap: "clamp(20px,2.4vw,28px)" }}>
           {WORK_PROJECTS.map((project, i) => (
             <Reveal key={project.slug} delay={0.1 + i * 0.1}>
-              <Link href={`/our-work/${project.slug}`} className="work-card">
+              <article className="work-card">
                 {/* 3:2 frame (the Gretzky cover's own ratio) so portrait
                     covers don't stretch the card; the full photos are on
                     the project page. */}
@@ -125,19 +126,22 @@ export default function OurWork() {
                       color: "var(--text-dim)",
                       fontSize: 17,
                       lineHeight: 1.6,
-                      margin: "0 0 28px",
+                      margin: 0,
                     }}
                   >
                     {project.scope}
                   </p>
-                  <span
+                  {project.caseStudy && <CaseStudy study={project.caseStudy} />}
+                  <Link
+                    href={`/our-work/${project.slug}`}
+                    aria-label={`View the project: ${project.title}`}
                     className="work-card-cta"
-                    style={{ fontWeight: 700, fontSize: 16 }}
+                    style={{ fontWeight: 700, fontSize: 16, marginTop: 28 }}
                   >
                     View the project →
-                  </span>
+                  </Link>
                 </div>
-              </Link>
+              </article>
             </Reveal>
           ))}
         </div>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
+import CaseStudy from "@/components/work/CaseStudy";
 import LoopVideo from "@/components/work/LoopVideo";
 import { WAYNE_GRETZKY as project, type WorkImage } from "@/lib/work";
 
@@ -164,6 +165,7 @@ export default function WayneGretzkyPage() {
             >
               {project.scope}
             </p>
+            <CaseStudy study={project.caseStudy} />
           </div>
         </div>
       </section>

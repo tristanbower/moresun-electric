@@ -292,6 +292,7 @@ body {
 
 /* ---- Our Work project card ---- */
 .work-card {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   align-items: stretch;
@@ -308,9 +309,14 @@ body {
   border-color: #33414F;
   box-shadow: 0 20px 44px rgba(0, 0, 0, .45);
 }
-.work-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-.work-card-cta { color: var(--accent); transition: color .25s; }
-.work-card:hover .work-card-cta { color: var(--text); }
+.work-card:has(.work-card-cta:focus-visible) { outline: 2px solid var(--accent); outline-offset: 4px; }
+.work-card-cta { color: var(--accent); text-decoration: none; transition: color .25s; }
+/* Keep the whole card clickable while the case study has its own link. */
+.work-card-cta::after { content: ""; position: absolute; inset: 0; }
+.work-card-cta:hover { color: var(--text); }
+.work-case-study { margin: 14px 0 0; max-width: 68ch; font-size: 16px; line-height: 1.6; color: var(--text-muted); }
+.work-case-study a { display: inline-block; position: relative; z-index: 1; color: var(--accent); text-underline-offset: 3px; }
+.work-case-study a:hover { color: var(--text); }
 
 /* ---- Our Work gallery: equal-height rows, natural aspect ratios, no cropping ---- */
 .work-gallery { display: flex; flex-direction: column; gap: 16px; }

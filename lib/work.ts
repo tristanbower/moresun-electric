@@ -21,6 +21,7 @@ export type WorkProject = {
   location?: string;
   /** Owner-supplied wording (LinkedIn / project summary). */
   scope: string;
+  caseStudy?: { url: string; summary: string; label: string };
   /** The client is never named: naming clients publicly is not approved. */
   role?: string;
   timeline?: string;
@@ -54,6 +55,12 @@ export const WAYNE_GRETZKY = {
   location: "Brantford, Ontario",
   scope:
     "Four SWTCH Level 2 charging stations, installed from trench to tie-in.",
+  caseStudy: {
+    url: "https://swtchenergy.com/blog/client-profile/how-load-management-for-ev-charging-saved-wayne-gretzky-sports-centre-more-than-30000/",
+    summary:
+      "We estimate that load management saved the centre over $30,000 in electrical upgrades.",
+    label: "Read the SWTCH case study",
+  },
   role: "Subcontractor on a public tender",
   timeline: "About a week and a half from receiving materials to energizing",
   cover: WG_02,
